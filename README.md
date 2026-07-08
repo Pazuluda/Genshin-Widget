@@ -1540,3 +1540,45 @@ Ce projet n’est pas affilié à HoYoverse, HoYoLAB, Discord ou Cloudflare.
 
 Il utilise les données de votre propre compte HoYoLAB.  
 Vous êtes responsable de vos cookies, tokens et fichiers privés.
+
+---
+
+# Correction Carnage chtonien
+
+HoYoLAB ne renvoie pas directement `V` comme texte pour le Carnage chtonien.
+
+Dans les donnees HoYoLAB, la valeur est disponible sous forme de difficulte numerique :
+
+```text
+data.stats.hard_challenge.difficulty = 5
+```
+
+Le projet convertit automatiquement cette difficulte en chiffre romain :
+
+```text
+1 -> I
+2 -> II
+3 -> III
+4 -> IV
+5 -> V
+```
+
+La correction est faite par :
+
+```text
+scripts/patch-carnage.js
+```
+
+Le refresh lance maintenant :
+
+```bash
+node scripts/build-widget.js
+node scripts/patch-carnage.js
+```
+
+Resultat attendu dans API :
+
+```text
+stat7_label=Carnage chtonien
+stat7_value=V
+```

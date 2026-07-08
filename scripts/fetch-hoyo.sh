@@ -144,6 +144,7 @@ fi
 echo ""
 echo "=== Construction du widget ==="
 node scripts/build-widget.js
+node scripts/patch-carnage.js
 
 echo ""
 echo "=== Aperçu widget ==="
